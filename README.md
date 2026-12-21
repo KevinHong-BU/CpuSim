@@ -43,3 +43,4 @@ dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -p
 dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -o .\publish\CpuSimNext-win-x64
 ```
 
+<img width="1280" height="760" alt="image" src="https://github.com/user-attachments/assets/9ba5a420-7a24-4061-ad19-670625d08685" />
