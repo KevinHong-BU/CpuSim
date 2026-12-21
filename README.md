@@ -18,7 +18,7 @@ dotnet build
 dotnet test
 ```
 
-### GUI 실행
+#### GUI 실행
 ```powershell
 dotnet run --project src\CpuSim.Desktop
 ```
