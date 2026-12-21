@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Machine name="Intel8085.cpu">
+	<!--............. Punctuation Options .............-->
+	<PunctChar char="!" use="symbol" />
+	<PunctChar char="#" use="symbol" />
+	<PunctChar char="$" use="symbol" />
+	<PunctChar char="%" use="symbol" />
+	<PunctChar char="&amp;" use="symbol" />
+	<PunctChar char="^" use="symbol" />
+	<PunctChar char="_" use="symbol" />
+	<PunctChar char="+" use="symbol" />
+	<PunctChar char="-" use="symbol" />
+	<PunctChar char="," use="token" />
+	<PunctChar char="(" use="token" />
+	<PunctChar char=")" use="token" />
+	<PunctChar char="." use="pseudo" />
+	<PunctChar char=":" use="label" />
+	<PunctChar char=";" use="comment" />
+
+	<!--......... machine instruction fields (16-bit fixed educational 8085 format) ............-->
+	<Field name="op" type="required" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="f85_op" />
+	<Field name="imm8" type="required" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="f85_imm8" />
+	<Field name="addr8" type="required" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="f85_addr8" />
+	<Field name="rd" type="required" numBits="3" relativity="absolute" signed="false" defaultValue="0" id="f85_rd" />
+	<Field name="rs" type="required" numBits="3" relativity="absolute" signed="false" defaultValue="0" id="f85_rs" />
+	<Field name="unused2" type="ignored" numBits="2" relativity="absolute" signed="false" defaultValue="0" id="f85_u2" />
+	<Field name="unused8" type="ignored" numBits="8" relativity="absolute" signed="false" defaultValue="0" id="f85_u8" />
+
+	<!--............. registers .....................-->
+	<Register name="PC" width="8" initialValue="0" readOnly="false" id="r85_pc" />
+	<Register name="SP" width="8" initialValue="255" readOnly="false" id="r85_sp" />
+	<Register name="IR" width="16" initialValue="0" readOnly="false" id="r85_ir" />
+	<Register name="MAR" width="8" initialValue="0" readOnly="false" id="r85_mar" />
+	<Register name="MDR16" width="16" initialValue="0" readOnly="false" id="r85_mdr16" />
+	<Register name="TMP" width="8" initialValue="0" readOnly="false" id="r85_tmp" />
+	<Register name="FLAGS" width="8" initialValue="0" readOnly="false" id="r85_flags" />
+
+	<!--............. 8085 Register File (B=0, C=1, D=2, E=3, H=4, L=5, M=6, A=7) ...............-->
+	<RegisterArray name="GPR" width="8" length="8" id="ra85_gpr">
+		<Register name="B" width="8" initialValue="0" readOnly="false" id="r85_B" />
+		<Register name="C" width="8" initialValue="0" readOnly="false" id="r85_C" />
+		<Register name="D" width="8" initialValue="0" readOnly="false" id="r85_D" />
+		<Register name="E" width="8" initialValue="0" readOnly="false" id="r85_E" />
+		<Register name="H" width="8" initialValue="0" readOnly="false" id="r85_H" />
+		<Register name="L" width="8" initialValue="0" readOnly="false" id="r85_L" />
+		<Register name="M" width="8" initialValue="0" readOnly="false" id="r85_M" />
+		<Register name="A" width="8" initialValue="0" readOnly="false" id="r85_A" />
+	</RegisterArray>
+
+	<!--............. condition bits (8085 Flags + Halt) ................-->
+	<ConditionBit name="halt-bit" bit="0" register="r85_flags" halt="true" id="cb85_halt" />
+	<ConditionBit name="CY" bit="7" register="r85_flags" halt="false" id="cb85_cy" />
+	<ConditionBit name="OVF" bit="5" register="r85_flags" halt="false" id="cb85_ovf" />
+
+	<!--............. rams (256B, 8-bit cell) ..........................-->
+	<RAM name="Main" length="256" cellSize="8" id="ram85_main" />
+
+	<!--............. test ..........................-->
+	<Test name="if(A!=0)skip-1" register="r85_A" start="0" numBits="8" comparison="NE" value="0" omission="1" id="mi85_test_nz" />
+	<Test name="if(A==0)skip-1" register="r85_A" start="0" numBits="8" comparison="EQ" value="0" omission="1" id="mi85_test_z" />
+	<Test name="if(B!=0)skip-1" register="r85_B" start="0" numBits="8" comparison="NE" value="0" omission="1" id="mi85_test_bnz" />
+
+	<!--............. increment .....................-->
+	<Increment name="Inc2-PC" register="r85_pc" delta="2" id="mi85_inc_pc" />
+	<Increment name="INR-A" register="r85_A" delta="1" id="mi85_inr_a" />
+	<Increment name="DCR-A" register="r85_A" delta="-1" id="mi85_dcr_a" />
+	<Increment name="INR-B" register="r85_B" delta="1" id="mi85_inr_b" />
+	<Increment name="DCR-B" register="r85_B" delta="-1" id="mi85_dcr_b" />
+
+	<!--............. logical .......................-->
+	<Logical name="A&amp;B-&gt;A" type="AND" source1="r85_A" source2="r85_B" destination="r85_A" id="mi85_ana_b" />
+	<Logical name="A|B-&gt;A" type="OR" source1="r85_A" source2="r85_B" destination="r85_A" id="mi85_ora_b" />
+	<Logical name="A^A-&gt;A" type="XOR" source1="r85_A" source2="r85_A" destination="r85_A" id="mi85_xra_a" />
+
+	<!--............. arithmetic ....................-->
+	<Arithmetic name="A+B-&gt;A" type="ADD" source1="r85_A" source2="r85_B" destination="r85_A" overflowBit="cb85_ovf" carryBit="cb85_cy" id="mi85_add_b" />
+	<Arithmetic name="A+C-&gt;A" type="ADD" source1="r85_A" source2="r85_C" destination="r85_A" overflowBit="cb85_ovf" carryBit="cb85_cy" id="mi85_add_c" />
+	<Arithmetic name="A-B-&gt;A" type="SUBTRACT" source1="r85_A" source2="r85_B" destination="r85_A" overflowBit="cb85_ovf" carryBit="cb85_cy" id="mi85_sub_b" />
+	<Arithmetic name="A+TMP-&gt;A" type="ADD" source1="r85_A" source2="r85_tmp" destination="r85_A" overflowBit="cb85_ovf" carryBit="cb85_cy" id="mi85_add_tmp" />
+	<Arithmetic name="A-TMP-&gt;A" type="SUBTRACT" source1="r85_A" source2="r85_tmp" destination="r85_A" overflowBit="cb85_ovf" carryBit="cb85_cy" id="mi85_sub_tmp" />
+
+	<!--............. transferRtoR ..................-->
+	<TransferRtoR name="PC-&gt;MAR" source="r85_pc" srcStartBit="0" dest="r85_mar" destStartBit="0" numBits="8" id="mi85_pc2mar" />
+	<TransferRtoR name="MDR16-&gt;IR" source="r85_mdr16" srcStartBit="0" dest="r85_ir" destStartBit="0" numBits="16" id="mi85_mdr2ir" />
+	<TransferRtoR name="IR(8-15)-&gt;MAR" source="r85_ir" srcStartBit="8" dest="r85_mar" destStartBit="0" numBits="8" id="mi85_ir2mar" />
+	<TransferRtoR name="IR(8-15)-&gt;PC" source="r85_ir" srcStartBit="8" dest="r85_pc" destStartBit="0" numBits="8" id="mi85_ir2pc" />
+	<TransferRtoR name="IR(8-15)-&gt;A" source="r85_ir" srcStartBit="8" dest="r85_A" destStartBit="0" numBits="8" id="mi85_ir2a" />
+	<TransferRtoR name="IR(8-15)-&gt;B" source="r85_ir" srcStartBit="8" dest="r85_B" destStartBit="0" numBits="8" id="mi85_ir2b" />
+	<TransferRtoR name="IR(8-15)-&gt;C" source="r85_ir" srcStartBit="8" dest="r85_C" destStartBit="0" numBits="8" id="mi85_ir2c" />
+	<TransferRtoR name="IR(8-15)-&gt;TMP" source="r85_ir" srcStartBit="8" dest="r85_tmp" destStartBit="0" numBits="8" id="mi85_ir2tmp" />
+
+	<!--............. transferRtoA / transferAtoR ..................-->
+	<TransferAtoR name="GPR[rs]-&gt;TMP" source="ra85_gpr" srcStartBit="0" dest="r85_tmp" destStartBit="0" numBits="8" index="r85_ir" indexStart="11" indexNumBits="3" id="mi85_rs2tmp" />
+	<TransferRtoA name="TMP-&gt;GPR[rd]" source="r85_tmp" srcStartBit="0" dest="ra85_gpr" destStartBit="0" numBits="8" index="r85_ir" indexStart="8" indexNumBits="3" id="mi85_tmp2rd" />
+
+	<!--............. decode / halt / io / memory / end ........................-->
+	<Decode name="decode-IR" ir="r85_ir" id="mi85_decode" />
+	<SetCondBit name="set-halt-bit" bit="cb85_halt" value="1" id="mi85_halt" />
+	<IO name="IN-&gt;A" direction="input" type="integer" buffer="r85_A" connection="[Console]" id="mi85_in" />
+	<IO name="OUT-&gt;A" direction="output" type="integer" buffer="r85_A" connection="[Console]" id="mi85_out" />
+	<MemoryAccess name="Main[MAR]-&gt;MDR16" direction="read" memory="ram85_main" data="r85_mdr16" address="r85_mar" id="mi85_fetch_mem" />
+	<MemoryAccess name="Main[MAR]-&gt;A" direction="read" memory="ram85_main" data="r85_A" address="r85_mar" id="mi85_lda_mem" />
+	<MemoryAccess name="A-&gt;Main[MAR]" direction="write" memory="ram85_main" data="r85_A" address="r85_mar" id="mi85_sta_mem" />
+	<End id="mi85_end" />
+
+	<!--............. global equs (8085 register indices) ..................-->
+	<EQU name="B" value="0" />
+	<EQU name="C" value="1" />
+	<EQU name="D" value="2" />
+	<EQU name="E" value="3" />
+	<EQU name="H" value="4" />
+	<EQU name="L" value="5" />
+	<EQU name="M" value="6" />
+	<EQU name="A" value="7" />
+
+	<!--............. fetch sequence ................-->
+	<FetchSequence>
+		<Microinstruction microRef="mi85_pc2mar" />
+		<Microinstruction microRef="mi85_fetch_mem" />
+		<Microinstruction microRef="mi85_mdr2ir" />
+		<Microinstruction microRef="mi85_inc_pc" />
+		<Microinstruction microRef="mi85_decode" />
+	</FetchSequence>
+
+	<!--............. Intel 8085 Machine Instructions (Authentic 8-bit Opcodes) ..........-->
+	<MachineInstruction name="NOP" opcode="00" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#cbd5e1 #e2e8f0" assemblyColors="#cbd5e1">
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="HLT" opcode="76" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#9ce5f7 #cbd5e1" assemblyColors="#9ce5f7">
+		<Microinstruction microRef="mi85_halt" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="MOV" opcode="40" instructionFormat="op rd rs unused2" assemblyFormat="op rd rs" instructionColors="#a5f3fc #acd0a5 #b68699 #e2e8f0" assemblyColors="#a5f3fc #acd0a5 #b68699">
+		<Microinstruction microRef="mi85_rs2tmp" />
+		<Microinstruction microRef="mi85_tmp2rd" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="MVI_A" opcode="3e" instructionFormat="op imm8" assemblyFormat="op imm8" instructionColors="#ae92d7 #f1fda3" assemblyColors="#ae92d7 #f1fda3">
+		<Microinstruction microRef="mi85_ir2a" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="MVI_B" opcode="06" instructionFormat="op imm8" assemblyFormat="op imm8" instructionColors="#ae92d7 #f1fda3" assemblyColors="#ae92d7 #f1fda3">
+		<Microinstruction microRef="mi85_ir2b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="MVI_C" opcode="0e" instructionFormat="op imm8" assemblyFormat="op imm8" instructionColors="#ae92d7 #f1fda3" assemblyColors="#ae92d7 #f1fda3">
+		<Microinstruction microRef="mi85_ir2c" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="LDA" opcode="3a" instructionFormat="op addr8" assemblyFormat="op addr8" instructionColors="#acd0a5 #b68699" assemblyColors="#acd0a5 #b68699">
+		<Microinstruction microRef="mi85_ir2mar" />
+		<Microinstruction microRef="mi85_lda_mem" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="STA" opcode="32" instructionFormat="op addr8" assemblyFormat="op addr8" instructionColors="#e2c8c7 #d0ddda" assemblyColors="#e2c8c7 #d0ddda">
+		<Microinstruction microRef="mi85_ir2mar" />
+		<Microinstruction microRef="mi85_sta_mem" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ADD_B" opcode="80" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#d484c0 #e2e8f0" assemblyColors="#d484c0">
+		<Microinstruction microRef="mi85_add_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ADD_C" opcode="81" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#d484c0 #e2e8f0" assemblyColors="#d484c0">
+		<Microinstruction microRef="mi85_add_c" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="SUB_B" opcode="90" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#83b9ef #e2e8f0" assemblyColors="#83b9ef">
+		<Microinstruction microRef="mi85_sub_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ADI" opcode="c6" instructionFormat="op imm8" assemblyFormat="op imm8" instructionColors="#d484c0 #f1fda3" assemblyColors="#d484c0 #f1fda3">
+		<Microinstruction microRef="mi85_ir2tmp" />
+		<Microinstruction microRef="mi85_add_tmp" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="SUI" opcode="d6" instructionFormat="op imm8" assemblyFormat="op imm8" instructionColors="#83b9ef #f1fda3" assemblyColors="#83b9ef #f1fda3">
+		<Microinstruction microRef="mi85_ir2tmp" />
+		<Microinstruction microRef="mi85_sub_tmp" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="INR_A" opcode="3c" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#fde68a #e2e8f0" assemblyColors="#fde68a">
+		<Microinstruction microRef="mi85_inr_a" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="DCR_A" opcode="3d" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#fde68a #e2e8f0" assemblyColors="#fde68a">
+		<Microinstruction microRef="mi85_dcr_a" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="INR_B" opcode="04" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#fde68a #e2e8f0" assemblyColors="#fde68a">
+		<Microinstruction microRef="mi85_inr_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="DCR_B" opcode="05" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#fde68a #e2e8f0" assemblyColors="#fde68a">
+		<Microinstruction microRef="mi85_dcr_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ANA_B" opcode="a0" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#c2ca94 #e2e8f0" assemblyColors="#c2ca94">
+		<Microinstruction microRef="mi85_ana_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="ORA_B" opcode="b0" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#a8aadd #e2e8f0" assemblyColors="#a8aadd">
+		<Microinstruction microRef="mi85_ora_b" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="XRA_A" opcode="af" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#e4c4b9 #e2e8f0" assemblyColors="#e4c4b9">
+		<Microinstruction microRef="mi85_xra_a" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="JMP" opcode="c3" instructionFormat="op addr8" assemblyFormat="op addr8" instructionColors="#e4c4b9 #f6f3c3" assemblyColors="#e4c4b9 #f6f3c3">
+		<Microinstruction microRef="mi85_ir2pc" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="JZ" opcode="ca" instructionFormat="op addr8" assemblyFormat="op addr8" instructionColors="#b8feb9 #f6f3c3" assemblyColors="#b8feb9 #f6f3c3">
+		<Microinstruction microRef="mi85_test_nz" />
+		<Microinstruction microRef="mi85_ir2pc" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="JNZ" opcode="c2" instructionFormat="op addr8" assemblyFormat="op addr8" instructionColors="#b8feb9 #f6f3c3" assemblyColors="#b8feb9 #f6f3c3">
+		<Microinstruction microRef="mi85_test_z" />
+		<Microinstruction microRef="mi85_ir2pc" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="IN" opcode="db" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#ae92d7 #e2e8f0" assemblyColors="#ae92d7">
+		<Microinstruction microRef="mi85_in" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<MachineInstruction name="OUT" opcode="d3" instructionFormat="op unused8" assemblyFormat="op" instructionColors="#dfcec3 #e2e8f0" assemblyColors="#dfcec3">
+		<Microinstruction microRef="mi85_out" />
+		<Microinstruction microRef="mi85_end" />
+	</MachineInstruction>
+
+	<!--............. metadata ......................-->
+	<HighlightingInfo>
+		<RegisterRAMPair register="r85_pc" ram="ram85_main" dynamic="false" />
+	</HighlightingInfo>
+	<LoadingInfo ram="ram85_main" startingAddress="0" />
+	<IndexingInfo indexFromRight="false" />
+	<ProgramCounterInfo programCounter="r85_pc" />
+</Machine>

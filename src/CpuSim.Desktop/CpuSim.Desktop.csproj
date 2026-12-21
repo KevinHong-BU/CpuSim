@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CpuSim.Core\CpuSim.Core.csproj" />
+    <ProjectReference Include="..\CpuSim.Assembler\CpuSim.Assembler.csproj" />
+    <ProjectReference Include="..\CpuSim.Serialization\CpuSim.Serialization.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SampleAssignments\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+; MOS 6502 Example 1: Sum of 1..10 (Result = 55 = 0x37)
+; Uses Accumulator A, Index Register X, and Zero-Page RAM
+
+Start:  LDA_IMM 0           ; A <- 0 (sum = 0)
+        STA_ZP  sum         ; RAM[sum] <- 0
+        LDX_IMM 10          ; X <- 10 (counter)
+
+Loop:   STX_ZP  cnt         ; RAM[cnt] <- X
+        LDA_ZP  sum         ; A <- sum
+        ADC_ZP  cnt         ; A <- sum + X
+        STA_ZP  sum         ; sum <- A
+        DEX                 ; X <- X - 1 (updates ZVAL)
+        BNE     Loop        ; if (X != 0) goto Loop
+
+Done:   LDA_ZP  sum         ; A <- 55 (0x37)
+        OUT_A               ; output 55
+        BRK                 ; halt
+
+sum:    .data   1 0
+cnt:    .data   1 0

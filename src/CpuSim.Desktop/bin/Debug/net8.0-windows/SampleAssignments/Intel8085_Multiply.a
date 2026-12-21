@@ -1,0 +1,23 @@
+; Intel 8085 Example 2: Software Multiplication 7 * 8 = 56 (0x38)
+; Repeated addition: A = sum, B = multiplier (7), C = multiplicand (8)
+
+Start:  XRA_A               ; A <- 0
+        MVI_B   7           ; B <- 7 (loop count)
+        MVI_C   8           ; C <- 8 (value to add)
+
+Loop:   ADD_C               ; A <- A + 8
+        MOV     D A         ; save A in D
+        DCR_B               ; B <- B - 1
+        MOV     A B         ; check B == 0
+        JNZ     Next        ; if B != 0 continue
+        JMP     Done
+
+Next:   MOV     A D         ; restore A
+        JMP     Loop
+
+Done:   MOV     A D         ; A <- 56 (0x38)
+        STA     result      ; RAM[result] <- 56
+        OUT                 ; output 56
+        HLT
+
+result: .data   1 0

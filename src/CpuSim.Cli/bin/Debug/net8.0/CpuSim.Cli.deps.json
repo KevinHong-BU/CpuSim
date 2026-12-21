@@ -1,0 +1,70 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "CpuSim.Cli/1.0.0": {
+        "dependencies": {
+          "CpuSim.Assembler": "1.0.0",
+          "CpuSim.Core": "1.0.0",
+          "CpuSim.Serialization": "1.0.0"
+        },
+        "runtime": {
+          "CpuSim.Cli.dll": {}
+        }
+      },
+      "CpuSim.Assembler/1.0.0": {
+        "runtime": {
+          "CpuSim.Assembler.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "CpuSim.Core/1.0.0": {
+        "runtime": {
+          "CpuSim.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "CpuSim.Serialization/1.0.0": {
+        "dependencies": {
+          "CpuSim.Core": "1.0.0"
+        },
+        "runtime": {
+          "CpuSim.Serialization.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CpuSim.Cli/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CpuSim.Assembler/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CpuSim.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CpuSim.Serialization/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,25 @@
+; Risc16 Sample Program: Sum of 1..N (N=10 -> Result = 55)
+; Compatible with both CPUSim 4.0.11 and CpuSimNext (WPF/CLI)
+
+R0 EQU 0
+R1 EQU 1
+R2 EQU 2
+R3 EQU 3
+R4 EQU 4
+
+Start:  addi R1 R0 1       ; R1 = i = 1
+        addi R2 R0 0       ; R2 = sum = 0
+        lw   R3 R0 limit   ; R3 = N (loaded from RAM[limit], Load-Use hazard test)
+        addi R3 R3 1       ; R3 = N + 1 (loop bound)
+
+Loop:   beq  R1 R3 Done    ; if (i == N + 1) goto Done
+        add  R2 R2 R1      ; sum = sum + i
+        addi R1 R1 1       ; i = i + 1
+        j    Loop          ; repeat
+
+Done:   sw   R2 R0 result  ; RAM[result] = sum (55 = 0x0037)
+        out  R2            ; output sum
+        halt               ; stop execution
+
+limit:  .data 2 10         ; N = 10 (2-byte word)
+result: .data 2 0          ; output storage (2-byte word)

@@ -1,0 +1,14 @@
+; Zilog Z80 Example 1: Sum of 1..10 using DJNZ (Result = 55 = 0x37)
+; Showcases Z80's signature single-instruction loop control: DJNZ
+
+Start:  XOR_A               ; A <- 0 (sum = 0)
+        LD_B_N  10          ; B <- 10 (loop counter)
+
+Loop:   ADD_A_B             ; A <- A + B
+        DJNZ    Loop        ; B <- B - 1; if (B != 0) goto Loop
+
+Done:   LD_MEM_A result     ; RAM[result] <- 55 (0x37)
+        OUT_A               ; output 55
+        HALT
+
+result: .data   1 0

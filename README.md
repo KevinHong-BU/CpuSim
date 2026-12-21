@@ -1,0 +1,26 @@
+# CpuSimNext (.NET 8 + WPF)
+
+CPUSim 4.0.11(Java/JavaFX)의 아키텍처를 분석하여 C#(.NET 8)으로 재설계한 차세대 CPU 시뮬레이터 솔루션입니다.
+
+## 프로젝트 구조
+- `src/CpuSim.Core`: 하드웨어 모듈(`Register`, `RegisterArray`, `ConditionBit`, `FlatRam`), Decorator 기반 캐시(`CachedMemorySubsystem`), 5단계 파이프라인 엔진(`PipelinedEngine`)
+- `src/CpuSim.Assembler`: 사용자 정의 구두점 렉서(`Lexer`), 2-패스 어셈블러(`Assembler`)
+- `src/CpuSim.Serialization`: CPUSim 4.0.11 DTD XML(`.cpu`) 2-패스 로더(`LegacyCpuXmlLoader`)
+- `src/CpuSim.Cli`: 커맨드라인 실행기 (`CpuSim.Cli.exe`)
+- `src/CpuSim.Desktop`: **WPF 데스크톱 GUI (`CpuSim.Desktop.exe`, `net8.0-windows`)**
+- `tests/CpuSim.Integration.Tests`: `Wombat1.cpu` 및 `W1-0.a` 기반 xUnit 통합 테스트
+
+## 빌드 및 실행 방법 (Windows, .NET 8 SDK)
+
+```powershell
+dotnet restore
+dotnet build
+dotnet test
+```
+
+### GUI 실행
+```powershell
+dotnet run --project src\CpuSim.Desktop
+```
+또는 빌드된 실행 파일을 직접 실행합니다:
+`src\CpuSim.Desktop\bin\Debug\net8.0-windows\CpuSim.Desktop.exe`

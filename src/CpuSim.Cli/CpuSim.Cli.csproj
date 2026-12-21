@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CpuSim.Core\CpuSim.Core.csproj" />
+    <ProjectReference Include="..\CpuSim.Assembler\CpuSim.Assembler.csproj" />
+    <ProjectReference Include="..\CpuSim.Serialization\CpuSim.Serialization.csproj" />
+  </ItemGroup>
+</Project>

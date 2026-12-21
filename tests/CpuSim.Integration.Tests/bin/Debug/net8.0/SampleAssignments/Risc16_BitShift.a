@@ -1,0 +1,20 @@
+; Risc16 Example 3: Bitwise & Shift Operations
+; Computes ((5 << 2) | 3) ^ 1 = (20 | 3) ^ 1 = 23 ^ 1 = 22 (0x0016)
+
+R0 EQU 0
+R1 EQU 1
+R2 EQU 2
+R3 EQU 3
+
+Start:  addi R1 R0 5        ; R1 = 5 (0b0101)
+        sll  R1 R1          ; R1 = 10
+        sll  R1 R1          ; R1 = 20 (0b10100)
+        addi R2 R0 3        ; R2 = 3  (0b00011)
+        or   R1 R1 R2       ; R1 = 23 (0b10111)
+        addi R3 R0 1        ; R3 = 1
+        xor  R1 R1 R3       ; R1 = 22 (0b10110)
+        sw   R1 R0 result   ; RAM[result] = 22
+        out  R1             ; output 22
+        halt
+
+result: .data 2 0

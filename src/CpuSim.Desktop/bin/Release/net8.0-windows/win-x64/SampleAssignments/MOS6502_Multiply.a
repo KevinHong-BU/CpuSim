@@ -1,0 +1,15 @@
+; MOS 6502 Example 3: Software Multiplication 6 * 9 = 54 (0x36)
+; Repeated addition using A, X, ADC_IMM, DEX, BNE
+
+Start:  LDA_IMM 0           ; A <- 0 (product)
+        LDX_IMM 6           ; X <- 6 (multiplier)
+
+Loop:   ADC_IMM 9           ; A <- A + 9
+        DEX                 ; X <- X - 1
+        BNE     Loop        ; if (X != 0) goto Loop
+
+Done:   STA_ZP  result      ; RAM[result] <- 54 (0x36)
+        OUT_A               ; output 54
+        BRK                 ; halt
+
+result: .data   1 0

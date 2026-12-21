@@ -1,0 +1,25 @@
+; Zilog Z80 Example 2: Indirect Memory Array Sum (Result = 100 = 0x64)
+; Sums 5 bytes at 'arr' using register-indirect LD_A_HL, INC_L, and DJNZ
+
+Start:  XOR_A               ; A <- 0
+        LD_C_N  0           ; C <- 0 (running sum)
+        LD_B_N  5           ; B <- 5 (array length)
+        LD_L_N  arr         ; L <- base address of arr
+
+Loop:   LD_A_HL             ; A <- Main[L]
+        ADD_A_C             ; A <- A + C
+        LD_R    C A         ; C <- A (save sum)
+        INC_L               ; L <- L + 1 (advance pointer)
+        DJNZ    Loop        ; B <- B - 1; if (B != 0) goto Loop
+
+Done:   LD_R    A C         ; A <- 100 (0x64)
+        LD_MEM_A result     ; RAM[result] <- 100
+        OUT_A               ; output 100
+        HALT
+
+arr:    .data   1 10
+        .data   1 20
+        .data   1 30
+        .data   1 15
+        .data   1 25
+result: .data   1 0

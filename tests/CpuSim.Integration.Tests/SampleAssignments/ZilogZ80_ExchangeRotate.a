@@ -1,0 +1,18 @@
+; Zilog Z80 Example 3: EX DE,HL + Cyclic Rotate (RLCA) + Bitwise OR
+; Before EX_DE_HL: D=12, E=5, H=3, L=9 -> After EX_DE_HL: D=3, E=9, H=12, L=5
+; Computes ((9 << 1) + 3) | 32 = (18 + 3) | 32 = 21 | 32 = 53 (0x35)
+
+Start:  LD_D_N  12          ; D <- 12
+        LD_E_N  5           ; E <- 5
+        LD_H_N  3           ; H <- 3
+        LD_L_N  9           ; L <- 9
+        EX_DE_HL            ; swap DE <-> HL (now D=3, E=9, H=12, L=5)
+        LD_R    A E         ; A <- 9 (0b00001001)
+        RLCA                ; A <- cyclic rotate left = 18 (0b00010010)
+        ADD_A_D             ; A <- 18 + 3 = 21 (0x15)
+        OR_N    32          ; A <- 21 | 32 = 53 (0x35)
+        LD_MEM_A result     ; RAM[result] <- 53
+        OUT_A               ; output 53
+        HALT
+
+result: .data   1 0

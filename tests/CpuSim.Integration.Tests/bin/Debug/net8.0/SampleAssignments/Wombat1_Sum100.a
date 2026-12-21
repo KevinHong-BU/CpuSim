@@ -1,0 +1,18 @@
+; Wombat1 Example 2: Sum of 1..100 (Result = 5050 = 0x13BA)
+
+Loop:   load     n          ; acc <- n
+        jmpz     Done       ; if n == 0, exit
+        add      sum        ; acc <- n + sum
+        store    sum        ; sum <- acc
+        load     n          ; acc <- n
+        subtract one        ; acc <- n - 1
+        store    n          ; n <- acc
+        jump     Loop       ; repeat
+
+Done:   load     sum        ; acc <- 5050
+        write               ; output 5050
+        stop
+
+n:      .data 2 100
+one:    .data 2 1
+sum:    .data 2 0

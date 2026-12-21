@@ -1,0 +1,12 @@
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\bin\Debug\net8.0\CpuSim.Core.deps.json
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\bin\Debug\net8.0\CpuSim.Core.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\bin\Debug\net8.0\CpuSim.Core.pdb
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.AssemblyInfoInputs.cache
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.AssemblyInfo.cs
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.csproj.CoreCompileInputs.cache
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\refint\CpuSim.Core.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.Core.pdb
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\ref\CpuSim.Core.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Core\obj\Debug\net8.0\CpuSim.C.CD151636.Up2Date

@@ -1,0 +1,20 @@
+; Intel 8085 Sample Program: Sum of 1..10 (Result = 55 = 0x37)
+; Accumulator A holds running sum, Register B holds loop counter (10..1)
+
+Start:  XRA_A               ; A <- 0 (sum = 0)
+        MVI_B   10          ; B <- 10 (counter = 10)
+        MVI_C   0           ; C <- 0 (saved sum)
+
+Loop:   MOV     A C         ; A <- C (restore sum)
+        ADD_B               ; A <- A + B
+        MOV     C A         ; C <- A (save sum)
+        DCR_B               ; B <- B - 1
+        MOV     A B         ; A <- B (test if counter == 0)
+        JNZ     Loop        ; if (A != 0) goto Loop
+
+Done:   MOV     A C         ; A <- final sum (55)
+        STA     result      ; RAM[result] <- A (55 = 0x37)
+        OUT                 ; Output A (55)
+        HLT                 ; Stop execution
+
+result: .data   1 0         ; 1-byte result storage

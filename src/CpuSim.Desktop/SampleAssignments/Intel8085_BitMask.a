@@ -1,0 +1,14 @@
+; Intel 8085 Example 3: Bitwise Masking & Arithmetic
+; Computes ((90 & 15) | 48) + 5 = (10 | 48) + 5 = 58 + 5 = 63 (0x3F)
+
+Start:  MVI_A   90          ; A <- 90 (0x5A)
+        MVI_B   15          ; B <- 15 (0x0F)
+        ANA_B               ; A <- A & B = 10 (0x0A)
+        MVI_B   48          ; B <- 48 (0x30)
+        ORA_B               ; A <- A | B = 58 (0x3A)
+        ADI     5           ; A <- A + 5 = 63 (0x3F)
+        STA     result      ; RAM[result] <- 63
+        OUT                 ; output 63
+        HLT
+
+result: .data   1 0

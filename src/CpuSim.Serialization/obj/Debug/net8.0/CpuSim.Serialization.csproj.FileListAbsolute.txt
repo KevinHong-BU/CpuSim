@@ -1,0 +1,15 @@
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\bin\Debug\net8.0\CpuSim.Serialization.deps.json
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\bin\Debug\net8.0\CpuSim.Serialization.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\bin\Debug\net8.0\CpuSim.Serialization.pdb
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\bin\Debug\net8.0\CpuSim.Core.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\bin\Debug\net8.0\CpuSim.Core.pdb
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.csproj.AssemblyReference.cache
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.AssemblyInfoInputs.cache
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.AssemblyInfo.cs
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.csproj.CoreCompileInputs.cache
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.S.6E1AA97D.Up2Date
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\refint\CpuSim.Serialization.dll
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\CpuSim.Serialization.pdb
+C:\Users\USER\Desktop\Vibe_Coding\CpuSimNext-v22\src\CpuSim.Serialization\obj\Debug\net8.0\ref\CpuSim.Serialization.dll

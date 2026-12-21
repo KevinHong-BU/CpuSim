@@ -1,0 +1,23 @@
+; MOS 6502 Example 2: 10th Fibonacci Number F(10) = 55 (0x37)
+; Uses Zero-Page prev/curr and Y as loop counter (9 iterations)
+
+Start:  LDA_IMM 0           ; prev = F(0) = 0
+        STA_ZP  prev
+        LDA_IMM 1           ; curr = F(1) = 1
+        STA_ZP  curr
+        LDY_IMM 9           ; Y <- 9 steps (F(2)..F(10))
+
+Loop:   LDA_ZP  prev        ; A <- prev
+        ADC_ZP  curr        ; A <- prev + curr (next)
+        LDX_ZP  curr        ; X <- old curr
+        STX_ZP  prev        ; prev <- old curr
+        STA_ZP  curr        ; curr <- next
+        DEY                 ; Y <- Y - 1
+        BNE     Loop        ; if (Y != 0) goto Loop
+
+Done:   LDA_ZP  curr        ; A <- F(10) = 55
+        OUT_A               ; output 55
+        BRK                 ; halt
+
+prev:   .data   1 0
+curr:   .data   1 0
