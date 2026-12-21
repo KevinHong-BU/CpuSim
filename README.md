@@ -30,8 +30,9 @@ dotnet run --project src\CpuSim.Desktop
 
 ```PowerShell
 dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish\CpuSimNext-win-x64
+```
 
-```출력 위치: .\publish\CpuSimNext-win-x64\CpuSim.Desktop.exe
+출력 위치: .\publish\CpuSimNext-win-x64\CpuSim.Desktop.exe
 
 참고: SampleAssignments 폴더(.cpu, .a 예제 파일)는 실행 파일과 같은 디렉터리에 자동 복사되므로, 배포 시 CpuSim.Desktop.exe와 SampleAssignments 폴더를 함께 전달해야 기본 샘플이 로드된다.
 
@@ -40,5 +41,5 @@ dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -p
 
 ``` PowerShell
 dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -o .\publish\CpuSimNext-win-x64
-
+```
 
