@@ -24,3 +24,21 @@ dotnet run --project src\CpuSim.Desktop
 ```
 또는 빌드된 실행 파일을 직접 실행합니다:
 `src\CpuSim.Desktop\bin\Debug\net8.0-windows\CpuSim.Desktop.exe`
+
+### 단일 실행 파일(.exe) 빌드 (권장)
+프로젝트 루트(CpuSimNext)에서 실행한다.
+
+```PowerShell
+dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish\CpuSimNext-win-x64
+
+```출력 위치: .\publish\CpuSimNext-win-x64\CpuSim.Desktop.exe
+
+참고: SampleAssignments 폴더(.cpu, .a 예제 파일)는 실행 파일과 같은 디렉터리에 자동 복사되므로, 배포 시 CpuSim.Desktop.exe와 SampleAssignments 폴더를 함께 전달해야 기본 샘플이 로드된다.
+
+### 폴더 형태(다중 파일) 빌드
+단일 파일 압축 해제 오버헤드 없이 즉시 실행을 원할 때 사용한다.
+
+``` PowerShell
+dotnet publish src\CpuSim.Desktop -c Release -r win-x64 --self-contained true -o .\publish\CpuSimNext-win-x64
+
+
